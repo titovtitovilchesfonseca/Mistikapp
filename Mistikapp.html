@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mistikapp - El Futuro Te Espera</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a0533;
+            --secondary: #2d0a5e;
+            --accent: #7b2ff7;
+            --gold: #f0c040;
+            --gold-light: #ffe082;
+            --text: #e8d5ff;
+            --text-dim: #a07cc5;
+            --card-bg: rgba(45, 10, 94, 0.6);
+            --glass: rgba(123, 47, 247, 0.15);
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: var(--primary);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== STARS BACKGROUND ===== */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.1;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* ===== NEBULA ===== */
+        .nebula {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .nebula-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #7b2ff7, transparent);
+            top: -200px;
+            left: -200px;
+            animation: drift 20s infinite alternate;
+        }
+
+        .nebula-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #f0c040, transparent);
+            bottom: -150px;
+            right: -150px;
+            animation: drift 25s infinite alternate-reverse;
+        }
+
+        .nebula-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #ff4da6, transparent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: drift 30s infinite alternate;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(40px, 40px);
+            }
+        }
+
+        /* ===== LAYOUT ===== */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .logo-icon {
+            font-size: 48px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .logo-text {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: bold;
+            background: linear-gradient(135deg, #f0c040, #ff9a3c, #f0c040);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+            text-shadow: none;
+        }
+
+        .logo-subtitle {
+            color: var(--text-dim);
+            font-style: italic;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .nav-btn {
+            background: var(--glass);
+            border: 1px solid rgba(123, 47, 247, 0.4);
+            color: var(--text);
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(123, 47, 247, 0.35);
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(123, 47, 247, 0.3);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--accent), #4a0fa8);
+            border-color: var(--gold);
+            color: var(--gold);
+            box-shadow: 0 0 20px rgba(123, 47, 247, 0.5);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== SECTION HEADER ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .section-desc {
+            color: var(--text-dim);
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(123, 47, 247, 0.5), transparent);
+        }
+
+        /* ===== GLASS CARD ===== */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(123, 47, 247, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            padding: 24px;
+        }
+
+        /* ===== SECTION 1: CHAT ===== */
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .chat-messages {
+            height: 420px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .message.oracle .message-avatar {
+            background: linear-gradient(135deg, var(--accent), #2d0a5e);
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 15px rgba(123, 47, 247, 0.4);
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, #1a3a6e, #0d1f3c);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .message-bubble {
+            max-width: 75%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .message.oracle .message-bubble {
+            background: linear-gradient(135deg, rgba(123, 47, 247, 0.25), rgba(45, 10, 94, 0.4));
+            border: 1px solid rgba(123, 47, 247, 0.3);
+            border-top-left-radius: 4px;
+            color: var(--text);
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, rgba(26, 58, 110, 0.5), rgba(13, 31, 60, 0.6));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top-right-radius: 4px;
+            color: var(--text);
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        .message.user .message-time {
+            text-align: right;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+            padding: 16px 20px;
+            border-top: 1px solid rgba(123, 47, 247, 0.2);
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(123, 47, 247, 0.3);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--text);
+            font-family: 'Georgia', serif;
+            font-size: 0.95rem;
+            resize: none;
+            outline: none;
+            transition: border-color 0.3s;
+            min-height: 48px;
+            max-height: 120px;
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(123, 47, 247, 0.2);
+        }
+
+        .chat-input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--accent), #4a0fa8);
+            border: none;
+            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(123, 47, 247, 0.5);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+            align-items: center;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: typingBounce 1.2s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingBounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+
+            30% {
+                transform: translateY(-8px);
+                opacity: 1;
+            }
+        }
+
+        .quick-questions {
+            padding: 12px 20px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quick-q {
+            background: rgba(123, 47, 247, 0.15);
+            border: 1px solid rgba(123, 47, 247, 0.3);
+            color: var(--text-dim);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .quick-q:hover {
+            background: rgba(123, 47, 247, 0.3);
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        /* ===== SECTION 2: PALM READING ===== */
+        .palm-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .palm-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 700px) {
+            .palm-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .palm-visual {
+            position: relative;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palm-svg-container {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .palm-svg {
+            width: 100%;
+            filter: drop-shadow(0 0 20px rgba(123, 47, 247, 0.4));
+        }
+
+        .palm-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            transition: stroke-dashoffset 2s ease, stroke 0.3s;
+            cursor: pointer;
+        }
+
+        .palm-line.revealed {
+            stroke-dashoffset: 0;
+        }
+
+        .palm-line:hover {
+            stroke: var(--gold) !important;
+            stroke-width: 4 !important;
+            filter: drop-shadow(0 0 6px var(--gold));
+        }
+
+        .palm-line.active-line {
+            stroke: var(--gold) !important;
+            filter: drop-shadow(0 0 8px var(--gold));
+            animation: glowPulse 1.5s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from {
+                filter: drop-shadow(0 0 4px var(--gold));
+            }
+
+            to {
+                filter: drop-shadow(0 0 12px var(--gold));
+            }
+        }
+
+        .palm-info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .line-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .line-btn {
+            background: rgba(123, 47, 247, 0.1);
+            border: 1px solid rgba(123, 47, 247, 0.3);
+            border-radius: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            text-align: left;
+            color: var(--text);
+            font-family: 'Georgia', serif;
+        }
+
+        .line-btn:hover,
+        .line-btn.active {
+            background: rgba(123, 47, 247, 0.25);
+            border-color: var(--gold);
+            transform: translateX(4px);
+        }
+
+        .line-btn.active {
+            box-shadow: 0 0 15px rgba(123, 47, 247, 0.3);
+        }
+
+        .line-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .line-btn-text {
+            flex: 1;
+        }
+
+        .line-btn-name {
+            font-size: 0.95rem;
+            color: var(--gold);
+        }
+
+        .line-btn-hint {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .reading-result {
+            background: rgba(123, 47, 247, 0.1);
+            border: 1px solid rgba(123, 47, 247, 0.25);
+            border-radius: 14px;
+            padding: 18px;
+            min-height: 140px;
+            transition: all 0.4s;
+        }
+
+        .reading-result.revealed {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(240, 192, 64, 0.15);
+        }
+
+        .reading-title {
+            font-size: 1rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reading-text {
+            color: var(--text);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .reading-placeholder {
+            color: var(--text-dim);
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        .reveal-btn {
+            background: linear-gradient(135deg, var(--accent), #4a0fa8);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 14px 24px;
+            color: var(--gold);
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .reveal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(123, 47, 247, 0.4);
+        }
+
+        /* ===== SECTION 3: TAROT ===== */
+        .tarot-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .spread-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .spread-btn {
+            background: var(--glass);
+            border: 1px solid rgba(123, 47, 247, 0.3);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .spread-btn:hover,
+        .spread-btn.active {
+            background: rgba(123, 47, 247, 0.3);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .tarot-deck-area {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .deck-card {
+            width: 100px;
+            height: 160px;
+            background: linear-gradient(135deg, #1a0533, #2d0a5e);
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(123, 47, 247, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deck-card::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1px solid rgba(240, 192, 64, 0.3);
+            border-radius: 8px;
+        }
+
+        .deck-card::after {
+            content: '✦ ✦ ✦';
+            position: absolute;
+            bottom: 10px;
+            font-size: 8px;
+            color: var(--gold);
+            letter-spacing: 4px;
+        }
+
+        .deck-card:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(123, 47, 247, 0.5);
+        }
+
+        .draw-btn {
+            background: linear-gradient(135deg, #7b2ff7, #4a0fa8);
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            padding: 14px 40px;
+            color: var(--gold);
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            margin-top: 16px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .draw-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(123, 47, 247, 0.5);
+        }
+
+        .tarot-spread {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            min-height: 200px;
+            align-items: flex-start;
+        }
+
+        .tarot-card-slot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tarot-card-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .tarot-card {
+            width: 90px;
+            height: 145px;
+            border-radius: 10px;
+            perspective: 600px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 500px) {
+            .tarot-card {
+                width: 72px;
+                height: 116px;
+            }
+
+            .deck-card {
+                width: 80px;
+                height: 130px;
+            }
+        }
+
+        .tarot-card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.7s ease;
+        }
+
+        .tarot-card.flipped .tarot-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .tarot-card-face,
+        .tarot-card-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(240, 192, 64, 0.4);
+        }
+
+        .tarot-card-back {
+            background: linear-gradient(135deg, #1a0533, #2d0a5e);
+            font-size: 30px;
+        }
+
+        .tarot-card-back::after {
+            content: '⊕';
+            position: absolute;
+            bottom: 8px;
+            font-size: 12px;
+            color: rgba(240, 192, 64, 0.4);
+        }
+
+        .tarot-card-face {
+            background: linear-gradient(160deg, #0d1f3c, #1a0533, #2d0a5e);
+            transform: rotateY(180deg);
+            padding: 8px 6px;
+            gap: 4px;
+        }
+
+        .tarot-card-emoji {
+            font-size: 28px;
+        }
+
+        @media (max-width: 500px) {
+            .tarot-card-emoji {
+                font-size: 22px;
+            }
+        }
+
+        .tarot-card-name {
+            font-size: 0.6rem;
+            color: var(--gold);
+            text-align: center;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .tarot-card-number {
+            font-size: 0.55rem;
+            color: var(--text-dim);
+        }
+
+        .tarot-reading-panel {
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tarot-reading-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .tarot-card-reading {
+            background: rgba(123, 47, 247, 0.1);
+            border: 1px solid rgba(123, 47, 247, 0.25);
+            border-radius: 14px;
+            padding: 16px;
+            transition: all 0.3s;
+        }
+
+        .tarot-card-reading:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .tarot-card-reading-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .tarot-card-reading-emoji {
+            font-size: 24px;
+        }
+
+        .tarot-card-reading-name {
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+
+        .tarot-card-reading-position {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+        }
+
+        .tarot-card-reading-text {
+            font-size: 0.82rem;
+            color: var(--text);
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(123, 47, 247, 0.2);
+            margin-top: 40px;
+        }
+
+        /* ===== MYSTICAL ORBS ===== */
+        .orb-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .orb {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.4;
+            animation: orbPulse 2s infinite alternate;
+        }
+
+        .orb:nth-child(2) {
+            animation-delay: 0.3s;
+            background: var(--accent);
+        }
+
+        .orb:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .orb:nth-child(4) {
+            animation-delay: 0.9s;
+            background: var(--accent);
+        }
+
+        .orb:nth-child(5) {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes orbPulse {
+            from {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 0.8;
+                transform: scale(1.3);
+            }
+        }
+
+        /* ===== LOADING SPINNER ===== */
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(123, 47, 247, 0.3);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .palm-layout {
+                gap: 16px;
+            }
+
+            .chat-messages {
+                height: 320px;
+            }
+
+            .glass-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Nebulas -->
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+
+    <!-- Stars -->
+    <canvas class="stars-bg" id="starsCanvas"></canvas>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header>
+            <div class="logo-container">
+                <span class="logo-icon">🔮</span>
+                <h1 class="logo-text">MISTIKAPP</h1>
+                <span class="logo-icon" style="animation-delay: -2s">✨</span>
+            </div>
+            <p class="logo-subtitle">✦ El Velo del Futuro se Abre ante Ti ✦</p>
+            <div class="orb-decoration">
+                <div class="orb"></div>
+                <div class="orb"></div>
+                <div class="orb"></div>
+                <div class="orb"></div>
+                <div class="orb"></div>
+            </div>
+
+            <!-- NAV -->
+            <nav>
+                <button class="nav-btn active" onclick="showSection('chat')">
+                    🔮 Oráculo Chat
+                </button>
+                <button class="nav-btn" onclick="showSection('palm')">
+                    🤚 Lectura de Mano
+                </button>
+                <button class="nav-btn" onclick="showSection('tarot')">
+                    🃏 Tarot Místico
+                </button>
+            </nav>
+        </header>
+
+        <!-- ======================== SECTION 1: CHAT ======================== -->
+        <section id="section-chat" class="section active">
+            <div class="section-header">
+                <h2 class="section-title">🔮 Consulta al Oráculo</h2>
+                <p class="section-desc">Formula tu pregunta y el cosmos te responderá</p>
+            </div>
+
+            <div class="chat-container">
+                <div class="glass-card" style="padding: 0; overflow: hidden;">
+
+                    <!-- Quick questions -->
+                    <div class="quick-questions">
+                        <button class="quick-q" onclick="sendQuickQ(this)">💕 Amor</button>
+                        <button class="quick-q" onclick="sendQuickQ(this)">💼 Trabajo</button>
+                        <button class="quick-q" onclick="sendQuickQ(this)">💰 Dinero</button>
+                        <button class="quick-q" onclick="sendQuickQ(this)">🌿 Salud</button>
+                        <button class="quick-q" onclick="sendQuickQ(this)">🌟 Mi destino</button>
+                    </div>
+
+                    <div class="divider" style="padding: 0 20px;">✦</div>
+
+                    <!-- Messages -->
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message oracle">
+                            <div class="message-avatar">🔮</div>
+                            <div>
+                                <div class="message-bubble">
+                                    Bienvenido/a, alma viajera. Soy el Oráculo de Mistikapp. Las estrellas me han
+                                    preparado para guiarte. Pregunta lo que tu corazón necesita saber... el universo
+                                    escucha. 🌌
+                                </div>
+                                <div class="message-time">El oráculo está listo</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input -->
+                    <div class="chat-input-area">
+                        <textarea class="chat-input" id="chatInput" placeholder="Escribe tu pregunta al oráculo..."
+                            rows="1" onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+                        <button class="send-btn" id="sendBtn" onclick="sendMessage()">✦</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== SECTION 2: PALM ======================== -->
+        <section id="section-palm" class="section">
+            <div class="section-header">
+                <h2 class="section-title">🤚 Lectura de Mano</h2>
+                <p class="section-desc">Las líneas de tu palma revelan los secretos de tu alma</p>
+            </div>
+
+            <div class="palm-container">
+                <div class="glass-card">
+                    <div class="palm-layout">
+
+                        <!-- Palm SVG -->
+                        <div class="palm-visual">
+                            <div class="palm-svg-container">
+                                <svg class="palm-svg" viewBox="0 0 300 380" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Palm base glow -->
+                                    <defs>
+                                        <radialGradient id="palmGlow" cx="50%" cy="60%" r="50%">
+                                            <stop offset="0%" stop-color="#7b2ff7" stop-opacity="0.15" />
+                                            <stop offset="100%" stop-color="#1a0533" stop-opacity="0" />
+                                        </radialGradient>
+                                        <filter id="glow">
+                                            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                                            <feMerge>
+                                                <feMergeNode in="coloredBlur" />
+                                                <feMergeNode in="SourceGraphic" />
+                                            </feMerge>
+                                        </filter>
+                                    </defs>
+
+                                    <!-- Hand silhouette -->
+                                    <path d="M 60 370
+                                    C 40 370 30 350 30 320
+                                    L 30 200 C 30 185 38 175 50 175
+                                    L 50 120 C 50 108 58 100 70 100
+                                    L 70 80 C 70 68 78 60 90 60
+                                    L 90 50 C 90 38 98 30 110 30
+                                    C 122 30 130 38 130 50
+                                    L 130 40 C 130 28 138 20 150 20
+                                    C 162 20 170 28 170 40
+                                    L 170 50 C 170 38 178 30 190 30
+                                    C 202 30 210 38 210 50
+                                    L 210 60 C 222 60 230 68 230 80
+                                    L 230 100 C 242 100 250 108 250 120
+                                    L 260 175 C 272 175 280 185 280 200
+                                    L 280 320 C 280 350 270 370 250 370 Z" fill="url(#palmGlow)"
+                                        stroke="rgba(123,47,247,0.4)" stroke-width="1.5" />
+
+                                    <!-- Fingers outlines -->
+                                    <path d="M 90 60 L 90 30 C 90 20 98 12 110 12 C 122 12 130 20 130 30 L 130 60"
+                                        fill="rgba(123,47,247,0.08)" stroke="rgba(123,47,247,0.3)" stroke-width="1" />
+                                    <path d="M 130 50 L 130 20 C 130 10 138 2 150 2 C 162 2 170 10 170 20 L 170 50"
+                                        fill="rgba(123,47,247,0.08)" stroke="rgba(123,47,247,0.3)" stroke-width="1" />
+                                    <path d="M 170 50 L 170 30 C 170 20 178 12 190 12 C 202 12 210 20 210 30 L 210 60"
+                                        fill="rgba(123,47,247,0.08)" stroke="rgba(123,47,247,0.3)" stroke-width="1" />
+                                    <path d="M 50 175 L 50 100 C 50 88 58 80 70 80 L 70 60 C 70 50 78 42 90 42"
+                                        fill="rgba(123,47,247,0.08)" stroke="rgba(123,47,247,0.3)" stroke-width="1" />
+
+                                    <!-- LÍNEA DE LA VIDA (Life Line) - red -->
+                                    <path id="lifeLine" class="palm-line"
+                                        d="M 110 65 C 100 90 85 120 80 155 C 75 190 78 230 85 265 C 90 290 100 320 110 345"
+                                        stroke="#ff6b6b" stroke-width="2.5" stroke-linecap="round" fill="none"
+                                        filter="url(#glow)" onclick="selectLine('life')" />
+
+                                    <!-- LÍNEA DEL CORAZÓN (Heart Line) - pink -->
+                                    <path id="heartLine" class="palm-line"
+                                        d="M 75 155 C 100 140 130 135 160 138 C 185 140 210 148 235 142"
+                                        stroke="#ff4da6" stroke-width="2.5" stroke-linecap="round" fill="none"
+                                        filter="url(#glow)" onclick="selectLine('heart')" />
+
+                                    <!-- LÍNEA DE LA CABEZA (Head Line) - blue -->
+                                    <path id="headLine" class="palm-line"
+                                        d="M 80 190 C 110 185 145 183 175 186 C 205 189 230 198 255 205"
+                                        stroke="#4da6ff" stroke-width="2.5" stroke-linecap="round" fill="none"
+                                        filter="url(#glow)" onclick="selectLine('head')" />
+
+                                    <!-- LÍNEA DEL DESTINO (Fate Line) - gold -->
+                                    <path id="fateLine" class="palm-line"
+                                        d="M 155 340 C 152 300 150 260 150 220 C 150 190 152 165 155 140 C 157 120 160 100 162 80"
+                                        stroke="#f0c040" stroke-width="2.5" stroke-linecap="round" fill="none"
+                                        filter="url(#glow)" onclick="selectLine('fate')" />
+
+                                    <!-- Fingertip dots -->
+                                    <circle cx="110" cy="12" r="4" fill="rgba(240,192,64,0.3)"
+                                        stroke="rgba(240,192,64,0.5)" stroke-width="1" />
+                                    <circle cx="150" cy="2" r="4" fill="rgba(240,192,64,0.3)"
+                                        stroke="rgba(240,192,64,0.5)" stroke-width="1" />
+                                    <circle cx="190" cy="12" r="4" fill="rgba(240,192,64,0.3)"
+                                        stroke="rgba(240,192,64,0.5)" stroke-width="1" />
+                                    <circle cx="230" cy="50" r="4" fill="rgba(240,192,64,0.3)"
+                                        stroke="rgba(240,192,64,0.5)" stroke-width="1" />
+                                    <circle cx="70" cy="42" r="4" fill="rgba(240,192,64,0.3)"
+                                        stroke="rgba(240,192,64,0.5)" stroke-width="1" />
+
+                                    <!-- Center mystical symbol -->
+                                    <text x="150" y="250" text-anchor="middle" font-size="28"
+                                        fill="rgba(240,192,64,0.15)" font-family="serif">☽</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Info panel -->
+                        <div class="palm-info-panel">
+                            <p
+                                style="font-size:0.85rem; color: var(--text-dim); font-style:italic; margin-bottom: 4px;">
+                                Selecciona una línea para revelar su significado:
+                            </p>
+
+                            <div class="line-selector">
+                                <button class="line-btn" id="btn-life" onclick="selectLine('life')">
+                                    <div class="line-dot" style="background:#ff6b6b; box-shadow: 0 0 8px #ff6b6b;">
+                                    </div>
+                                    <div class="line-btn-text">
+                                        <div class="line-btn-name">Línea de la Vida</div>
+                                        <div class="line-btn-hint">Vitalidad · Salud · Energía</div>
+                                    </div>
+                                </button>
+                                <button class="line-btn" id="btn-heart" onclick="selectLine('heart')">
+                                    <div class="line-dot" style="background:#ff4da6; box-shadow: 0 0 8px #ff4da6;">
+                                    </div>
+                                    <div class="line-btn-text">
+                                        <div class="line-btn-name">Línea del Corazón</div>
+                                        <div class="line-btn-hint">Amor · Emociones · Relaciones</div>
+                                    </div>
+                                </button>
+                                <button class="line-btn" id="btn-head" onclick="selectLine('head')">
+                                    <div class="line-dot" style="background:#4da6ff; box-shadow: 0 0 8px #4da6ff;">
+                                    </div>
+                                    <div class="line-btn-text">
+                                        <div class="line-btn-name">Línea de la Cabeza</div>
+                                        <div class="line-btn-hint">Mente · Inteligencia · Decisiones</div>
+                                    </div>
+                                </button>
+                                <button class="line-btn" id="btn-fate" onclick="selectLine('fate')">
+                                    <div class="line-dot" style="background:#f0c040; box-shadow: 0 0 8px #f0c040;">
+                                    </div>
+                                    <div class="line-btn-text">
+                                        <div class="line-btn-name">Línea del Destino</div>
+                                        <div class="line-btn-hint">Propósito · Carrera · Fortuna</div>
+                                    </div>
+                                </button>
+                            </div>
+
+                            <div class="reading-result" id="palmResult">
+                                <div class="reading-placeholder">
+                                    ✨ Selecciona una línea de tu mano para revelar su mensaje...
+                                </div>
+                            </div>
+
+                            <button class="reveal-btn" onclick="revealAllLines()">
+                                ✦ Revelar Lectura Completa ✦
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== SECTION 3: TAROT ======================== -->
+        <section id="section-tarot" class="section">
+            <div class="section-header">
+                <h2 class="section-title">🃏 Tarot Místico</h2>
+                <p class="section-desc">Las cartas del destino aguardan ser reveladas</p>
+            </div>
+
+            <div class="tarot-container">
+                <div class="glass-card">
+
+                    <!-- Spread selector -->
+                    <div class="spread-selector">
+                        <button class="spread-btn active" onclick="setSpread('one', this)">✦ Una Carta</button>
+                        <button class="spread-btn" onclick="setSpread('three', this)">✦ Tres Cartas</button>
+                        <button class="spread-btn" onclick="setSpread('celtic', this)">✦ Cruz Celta</button>
+                    </div>
+
+                    <div class="divider">✦ La baraja te llama ✦</div>
+
+                    <!-- Deck -->
+                    <div class="tarot-deck-area">
+                        <div class="deck-card" onclick="shuffleDeck()">🌟</div>
+                        <br>
+                        <button class="draw-btn" id="drawBtn" onclick="drawCards()">
+                            ✦ Tirar las Cartas ✦
+                        </button>
+                    </div>
+
+                    <!-- Spread display -->
+                    <div class="tarot-spread" id="tarotSpread"></div>
+
+                    <!-- Reading panel -->
+                    <div class="tarot-reading-panel" id="tarotReadingPanel" style="display:none;"></div>
+
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="orb-decoration">
+            <div class="orb"></div>
+            <div class="orb"></div>
+            <div class="orb"></div>
+        </div>
+        <p>✦ MISTIKAPP ✦ Las estrellas guardan todos los secretos ✦</p>
+        <p style="margin-top: 6px; font-size: 0.7rem; opacity: 0.5;">Solo para entretenimiento · Creado por luis vilches
+            tecnowebtito@gmail.com</p>
+    </footer>
+
+    <script>
+        // ============================================================
+        // STARS CANVAS
+        // ============================================================
+        (function () {
+            const canvas = document.getElementById('starsCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const stars = Array.from({ length: 180 }, () => ({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: Math.random() * 1.5 + 0.3,
+                speed: Math.random() * 0.6 + 0.2,
+                opacity: Math.random(),
+                dir: Math.random() > 0.5 ? 1 : -1
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                stars.forEach(s => {
+                    s.opacity += s.speed * 0.01 * s.dir;
+                    if (s.opacity >= 1 || s.opacity <= 0.05) s.dir *= -1;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255,255,255,${s.opacity})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // ============================================================
+        // NAVIGATION
+        // ============================================================
+        function showSection(name) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('section-' + name).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // ============================================================
+        // SECTION 1: CHAT
+        // ============================================================
+        const oracleResponses = {
+            amor: [
+                "Las estrellas revelan que el amor se aproxima como una marea suave... Alguien especial ya está pensando en ti en este momento. Abre tu corazón y no temas la vulnerabilidad. Venus te sonríe. 💕",
+                "Veo en las constelaciones que tu vida amorosa está a punto de florecer. Una conexión profunda se forja en el fuego de Marte. Sé paciente, el universo tiene un plan perfecto para ti. 🌹",
+                "El cosmos me muestra una unión poderosa en tu futuro cercano. Alguien del pasado podría reaparecer con lecciones importantes. Escucha tu intuición, ella nunca miente. ✨"
+            ],
+            trabajo: [
+                "Saturno, el planeta del trabajo y la disciplina, me revela grandes cambios profesionales. Una oportunidad que parecía perdida regresará transformada. Tu perseverancia dará frutos muy pronto. 💼",
+                "Las cartas cósmicas muestran un ascenso o reconocimiento en tu camino laboral. Confía en tus habilidades únicas, pues son más valiosas de lo que imaginas. El éxito te espera. 🌟",
+                "Júpiter expande tu horizonte profesional. Veo nuevas puertas abriéndose, quizás en un campo inesperado. Mantén tu mente abierta y no rechaces propuestas inusuales. 🚀"
+            ],
+            dinero: [
+                "Plutón, regente de las transformaciones y la riqueza, me indica que tu situación financiera está por cambiar favorablemente. Una fuente inesperada de abundancia se aproxima. 💰",
+                "El universo conspira para traer prosperidad a tu vida. Veo números dorados en tu aura. Una inversión o decisión financiera tomada pronto resultará muy beneficiosa. ✨",
+                "Las runas del dinero hablan: una deuda que creías perdida podría retornar, o un regalo inesperado llegará cuando menos lo esperes. La abundancia es tu derecho divino. 🌕"
+            ],
+            salud: [
+                "Tu campo energético brilla con fuerza renovada. Los astros me muestran un período de vitalidad y bienestar. Escucha a tu cuerpo, él es tu templo sagrado y te habla constantemente. 🌿",
+                "Veo en tu aura colores de sanación. Un cambio en tus hábitos diarios traerá una transformación profunda en tu bienestar. La naturaleza tiene remedios para todo lo que te aqueja. 🌱",
+                "Mercurio en tu carta natal indica que la mente y el cuerpo están más conectados de lo que crees. Cuidar tu paz mental se reflejará directamente en tu salud física. 🧘"
+            ],
+            destino: [
+                "Tu alma ha viajado por muchas vidas para llegar a este preciso momento. Veo en las estrellas que estás exactamente donde debes estar. Tu destino se despliega con perfecta sincronía cósmica. 🌌",
+                "El hilo dorado de tu destino teje una historia extraordinaria. Los desafíos que enfrentas son las pruebas que forjan a los grandes. Tu propósito de vida está más claro que nunca. ✨",
+                "Las constelaciones forman un mapa único para tu alma. Veo dones especiales que aún no has explorado completamente. Tu camino tiene un propósito elevado que pronto se revelará. 🔮"
+            ],
+            default: [
+                "Las estrellas susurran respuestas a tu pregunta... Veo en el éter cósmico que el momento que buscas está más cerca de lo que imaginas. Confía en el proceso divino del universo. ✨",
+                "El oráculo contempla tu pregunta en las llamas eternas... Una señal llegará pronto, quizás en un sueño o en una coincidencia que parecerá demasiado perfecta para ser casual. 🔮",
+                "Los planetas se alinean para responder tu consulta. Lo que buscas ya existe en el plano espiritual; solo necesita manifestarse en el plano físico. La paciencia es tu aliada. 🌙",
+                "Mercurio y Neptuno me revelan que la respuesta que buscas ya la conoces en lo más profundo de tu ser. El universo simplemente confirma lo que tu intuición ya sabe. 💫",
+                "Las cartas akáshicas se abren ante mí... Veo un período de cambios significativos que traerán exactamente lo que necesitas, aunque quizás no de la forma que esperas. Confía. 🌟"
+            ]
+        };
+
+        function getOracleResponse(question) {
+            const q = question.toLowerCase();
+            if (q.includes('amor') || q.includes('love') || q.includes('pareja') || q.includes('relación') || q.includes('enamorado') || q.includes('novio') || q.includes('novia')) {
+                return randomFrom(oracleResponses.amor);
+            } else if (q.includes('trabajo') || q.includes('empleo') || q.includes('carrera') || q.includes('profesión') || q.includes('jefe') || q.includes('empresa')) {
+                return randomFrom(oracleResponses.trabajo);
+            } else if (q.includes('dinero') || q.includes('dineros') || q.includes('plata') || q.includes('económico') || q.includes('deuda') || q.includes('rico') || q.includes('finanzas')) {
+                return randomFrom(oracleResponses.dinero);
+            } else if (q.includes('salud') || q.includes('enfermedad') || q.includes('dolor') || q.includes('cuerpo') || q.includes('médico')) {
+                return randomFrom(oracleResponses.salud);
+            } else if (q.includes('destino') || q.includes('futuro') || q.includes('vida') || q.includes('propósito') || q.includes('alma')) {
+                return randomFrom(oracleResponses.destino);
+            }
+            return randomFrom(oracleResponses.default);
+        }
+
+        function randomFrom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function getTime() {
+            return new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function addMessage(text, type) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `message ${type}`;
+
+            const avatar = type === 'oracle'
+                ? '<div class="message-avatar">🔮</div>'
+                : '<div class="message-avatar">👤</div>';
+
+            const bubbleClass = 'message-bubble';
+            div.innerHTML = `
+        ${avatar}
+        <div>
+            <div class="${bubbleClass}">${text}</div>
+            <div class="message-time">${getTime()}</div>
+        </div>
+    `;
+
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTyping() {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'message oracle';
+            div.id = 'typingIndicator';
+            div.innerHTML = `
+        <div class="message-avatar">🔮</div>
+        <div>
+            <div class="message-bubble" style="padding: 8px 16px;">
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+        </div>
+    `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTyping() {
+            const t = document.getElementById('typingIndicator');
+            if (t) t.remove();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            input.value = '';
+            input.style.height = 'auto';
+
+            const btn = document.getElementById('sendBtn');
+            btn.disabled = true;
+
+            showTyping();
+
+            const delay = 1800 + Math.random() * 1200;
+            setTimeout(() => {
+                removeTyping();
+                const response = getOracleResponse(text);
+                addMessage(response, 'oracle');
+                btn.disabled = false;
+            }, delay);
+        }
+
+        function sendQuickQ(el) {
+            const topic = el.textContent.trim();
+            const questions = {
+                '💕 Amor': '¿Qué me depara el destino en el amor?',
+                '💼 Trabajo': '¿Cómo será mi futuro profesional?',
+                '💰 Dinero': '¿Qué dice el cosmos sobre mi situación económica?',
+                '🌿 Salud': '¿Qué revelan los astros sobre mi salud?',
+                '🌟 Mi destino': '¿Cuál es mi propósito y destino en esta vida?'
+            };
+            const q = questions[topic] || topic;
+            document.getElementById('chatInput').value = q;
+            sendMessage();
+        }
+
+        function handleChatKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+        }
+
+        // ============================================================
+        // SECTION 2: PALM READING
+        // ============================================================
+        const palmReadings = {
+            life: {
+                title: '❤️ Línea de la Vida',
+                texts: [
+                    'Tu línea de la vida es profunda y bien marcada, señal de una vitalidad excepcional. Veo una energía vital poderosa que te acompañará a lo largo de los años. Momentos de gran transformación se avecinan, pero tu fortaleza interior te guiará a través de ellos.',
+                    'La curvatura de tu línea de la vida revela una persona con una conexión profunda con la naturaleza. Tu energía vital fluye como un río poderoso. Un período de renovación y rejuvenecimiento está próximo.',
+                    'Tu línea de la vida muestra bifurcaciones que indican grandes decisiones en el horizonte. Cada camino conduce a experiencias ricas y transformadoras. Tu fuerza vital es admirable y te protegerá en cada elección.'
+                ]
+            },
+            heart: {
+                title: '💕 Línea del Corazón',
+                texts: [
+                    'Tu línea del corazón es larga y clara, revelando una capacidad de amor profunda e incondicional. Eres alguien que ama con todo su ser. Una conexión romántica significativa se aproxima, una que resonará con tu alma en el nivel más profundo.',
+                    'Las curvas de tu línea del corazón hablan de un corazón apasionado y sensible. Has amado profundamente y esas experiencias te han forjado. El universo prepara para ti un amor que sanará todas las heridas pasadas.',
+                    'Tu línea del corazón muestra una naturaleza empática y compasiva. Tienes el don de sentir las emociones de los demás. Pronto encontrarás a alguien que comprende y valora esta profundidad emocional tan especial.'
+                ]
+            },
+            head: {
+                title: '🧠 Línea de la Cabeza',
+                texts: [
+                    'Tu línea de la cabeza es larga y profunda, indicando una mente brillante y analítica. Posees una capacidad intelectual notable que aún no has explorado completamente. Ideas revolucionarias están germinando en tu mente ahora mismo.',
+                    'La inclinación de tu línea de la cabeza revela una mente creativa e intuitiva. Combinas el pensamiento lógico con la imaginación de forma única. Una idea que tienes actualmente podría convertirse en algo extraordinario.',
+                    'Tu línea de la cabeza muestra una mente filosófica y reflexiva. Tienes la capacidad de ver más allá de lo superficial. Una decisión importante que debes tomar pronto será la correcta si confías en tu instinto.'
+                ]
+            },
+            fate: {
+                title: '⭐ Línea del Destino',
+                texts: [
+                    'Tu línea del destino es clara y definida, señal de que tienes un propósito de vida poderoso. El universo tiene planes extraordinarios para ti. Una oportunidad que cambiará el curso de tu vida se manifestará en los próximos meses.',
+                    'La profundidad de tu línea del destino revela que estás en el camino correcto, aunque a veces lo dudes. Los obstáculos que enfrentas son parte del diseño cósmico que te prepara para algo grandioso.',
+                    'Tu línea del destino muestra múltiples posibilidades de éxito. Tienes el poder de moldear tu propio futuro más de lo que imaginas. Una elección que harás pronto abrirá puertas que parecían permanentemente cerradas.'
+                ]
+            }
+        };
+
+        let selectedLine = null;
+        let revealedLines = new Set();
+
+        function selectLine(lineId) {
+            // Remove active from all lines
+            document.querySelectorAll('.palm-line').forEach(l => l.classList.remove('active-line'));
+            document.querySelectorAll('.line-btn').forEach(b => b.classList.remove('active'));
+
+            // Activate selected
+            const line = document.getElementById(lineId + 'Line');
+            if (line) {
+                line.classList.add('active-line');
+                line.classList.add('revealed');
+            }
+            document.getElementById('btn-' + lineId).classList.add('active');
+
+            selectedLine = lineId;
+            revealedLines.add(lineId);
+
+            // Show reading
+            const reading = palmReadings[lineId];
+            const text = randomFrom(reading.texts);
+            const resultEl = document.getElementById('palmResult');
+            resultEl.classList.add('revealed');
+            resultEl.innerHTML = `
+        <div class="reading-title">${reading.title}</div>
+        <div class="reading-text">${text}</div>
+    `;
+        }
+
+        function revealAllLines() {
+            const lines = ['life', 'heart', 'head', 'fate'];
+            lines.forEach((l, i) => {
+                setTimeout(() => {
+                    const line = document.getElementById(l + 'Line');
+                    if (line) line.classList.add('revealed');
+                    revealedLines.add(l);
+                }, i * 400);
+            });
+
+            const resultEl = document.getElementById('palmResult');
+            resultEl.classList.add('revealed');
+
+            const allReadings = lines.map(l => {
+                const r = palmReadings[l];
+                return `<div style="margin-bottom:14px;"><div class="reading-title" style="font-size:0.85rem;">${r.title}</div><div class="reading-text" style="font-size:0.82rem;">${randomFrom(r.texts)}</div></div>`;
+            }).join('<div class="divider" style="margin:8px 0;">✦</div>');
+
+            setTimeout(() => {
+                resultEl.innerHTML = allReadings;
+            }, 1800);
+        }
+
+        // ============================================================
+        // SECTION 3: TAROT
+        // ============================================================
+        const tarotDeck = [
+            { name: 'El Loco', emoji: '🃏', number: '0', meaning: 'Nuevos comienzos, aventura y libertad te esperan. Es momento de dar ese salto de fe que has estado posponiendo.' },
+            { name: 'El Mago', emoji: '🎩', number: 'I', meaning: 'Tienes todos los recursos necesarios para manifestar tus deseos. Tu voluntad y habilidades son tu mayor poder ahora.' },
+            { name: 'La Sacerdotisa', emoji: '🌙', number: 'II', meaning: 'Tu intuición está en su punto más alto. Confía en tus sueños y en las señales que el universo te envía.' },
+            { name: 'La Emperatriz', emoji: '👑', number: 'III', meaning: 'Abundancia y fertilidad en todos los aspectos de tu vida. Un período de crecimiento y prosperidad se avecina.' },
+            { name: 'El Emperador', emoji: '⚔️', number: 'IV', meaning: 'Es tiempo de tomar el control y establecer estructura. Tu liderazgo natural será reconocido pronto.' },
+            { name: 'El Hierofante', emoji: '🏛️', number: 'V', meaning: 'Busca la sabiduría en la tradición y en mentores. Una enseñanza importante llegará a tu vida.' },
+            { name: 'Los Amantes', emoji: '💑', number: 'VI', meaning: 'Una decisión importante sobre el amor o los valores está ante ti. El corazón conoce el camino correcto.' },
+            { name: 'El Carro', emoji: '🏆', number: 'VII', meaning: 'Victoria y determinación. Supera los obstáculos con confianza, el éxito es tuyo si persistes.' },
+            { name: 'La Fuerza', emoji: '🦁', number: 'VIII', meaning: 'Tu fortaleza interior es inmensa. Domina tus miedos con amor y compasión, no con fuerza bruta.' },
+            { name: 'El Ermitaño', emoji: '🕯️', number: 'IX', meaning: 'Un período de reflexión interior te traerá respuestas profundas. La soledad elegida es sabiduría.' },
+            { name: 'La Rueda', emoji: '☸️', number: 'X', meaning: 'Los ciclos de la vida giran a tu favor. Un cambio de fortuna positivo está en camino.' },
+            { name: 'La Justicia', emoji: '⚖️', number: 'XI', meaning: 'El equilibrio y la verdad prevalecerán. Lo que has sembrado regresará a ti multiplicado.' },
+            { name: 'El Colgado', emoji: '🙃', number: 'XII', meaning: 'Una pausa necesaria para cambiar tu perspectiva. Lo que parece un sacrificio será tu mayor ganancia.' },
+            { name: 'La Muerte', emoji: '🦋', number: 'XIII', meaning: 'Transformación profunda. Un ciclo termina para que algo maravilloso pueda comenzar.' },
+            { name: 'La Templanza', emoji: '🌊', number: 'XIV', meaning: 'Equilibrio y paciencia son tus aliados. La moderación y la armonía te llevarán a tu meta.' },
+            { name: 'El Diablo', emoji: '🔗', number: 'XV', meaning: 'Examina qué te tiene atado. Tienes el poder de liberarte de cualquier cadena que sientas.' },
+            { name: 'La Torre', emoji: '⚡', number: 'XVI', meaning: 'Un cambio repentino sacude tu mundo para revelar una verdad necesaria. La destrucción precede a la creación.' },
+            { name: 'La Estrella', emoji: '⭐', number: 'XVII', meaning: 'Esperanza, inspiración y renovación. El universo te envía su luz más brillante en este momento.' },
+            { name: 'La Luna', emoji: '🌕', number: 'XVIII', meaning: 'Confía en tu intuición aunque el camino parezca oscuro. Las ilusiones se disipan para revelar la verdad.' },
+            { name: 'El Sol', emoji: '☀️', number: 'XIX', meaning: 'Alegría, éxito y claridad. Todo lo que emprendas ahora brillará con luz propia. ¡Tu momento es este!' },
+            { name: 'El Juicio', emoji: '🎺', number: 'XX', meaning: 'Un llamado a despertar y responder a tu propósito más elevado. El universo te convoca a tu mejor versión.' },
+            { name: 'El Mundo', emoji: '🌍', number: 'XXI', meaning: 'Completitud y realización. Un ciclo importante llega a su culminación exitosa. Celebra tus logros.' }
+        ];
+
+        const spreadConfigs = {
+            one: { count: 1, labels: ['Tu mensaje del universo'] },
+            three: { count: 3, labels: ['Pasado', 'Presente', 'Futuro'] },
+            celtic: { count: 5, labels: ['Situación', 'Desafío', 'Pasado', 'Futuro', 'Resultado'] }
+        };
+
+        let currentSpread = 'one';
+        let isDrawing = false;
+
+        function setSpread(spread, btn) {
+            currentSpread = spread;
+            document.querySelectorAll('.spread-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tarotSpread').innerHTML = '';
+            document.getElementById('tarotReadingPanel').style.display = 'none';
+        }
+
+        function shuffleDeck() {
+            const deck = document.querySelector('.deck-card');
+            deck.style.transform = 'rotate(360deg) scale(1.1)';
+            deck.style.transition = 'transform 0.5s ease';
+            setTimeout(() => {
+                deck.style.transform = 'scale(1)';
+                setTimeout(() => {
+                    deck.style.transition = '';
+                }, 300);
+            }, 500);
+        }
+
+        function getRandomCards(count) {
+            const shuffled = [...tarotDeck].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, count);
+        }
+
+        function drawCards() {
+            if (isDrawing) return;
+            isDrawing = true;
+
+            const config = spreadConfigs[currentSpread];
+            const cards = getRandomCards(config.count);
+            const spreadEl = document.getElementById('tarotSpread');
+            const readingEl = document.getElementById('tarotReadingPanel');
+
+            spreadEl.innerHTML = '';
+            readingEl.style.display = 'none';
+
+            // Create card slots
+            cards.forEach((card, i) => {
+                const slot = document.createElement('div');
+                slot.className = 'tarot-card-slot';
+                slot.innerHTML = `
+            <div class="tarot-card-label">${config.labels[i]}</div>
+            <div class="tarot-card" id="tcard-${i}">
+                <div class="tarot-card-inner">
+                    <div class="tarot-card-back">🌟</div>
+                    <div class="tarot-card-face">
+                        <div class="tarot-card-emoji">${card.emoji}</div>
+                        <div class="tarot-card-name">${card.name}</div>
+                        <div class="tarot-card-number">${card.number}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+                spreadEl.appendChild(slot);
+            });
+
+            // Flip cards one by one
+            cards.forEach((card, i) => {
+                setTimeout(() => {
+                    const cardEl = document.getElementById('tcard-' + i);
+                    if (cardEl) {
+                        cardEl.classList.add('flipped');
+                        cardEl.onclick = () => cardEl.classList.toggle('flipped');
+                    }
+
+                    if (i === cards.length - 1) {
+                        // Show readings after all flipped
+                        setTimeout(() => {
+                            showTarotReadings(cards, config);
+                            isDrawing = false;
+                        }, 800);
+                    }
+                }, 600 + i * 500);
+            });
+        }
+
+        function showTarotReadings(cards, config) {
+            const readingEl = document.getElementById('tarotReadingPanel');
+            readingEl.style.display = 'block';
+
+            const grid = document.createElement('div');
+            grid.className = 'tarot-reading-grid';
+
+            cards.forEach((card, i) => {
+                const item = document.createElement('div');
+                item.className = 'tarot-card-reading';
+                item.style.animationDelay = `${i * 0.15}s`;
+                item.innerHTML = `
+            <div class="tarot-card-reading-header">
+                <div class="tarot-card-reading-emoji">${card.emoji}</div>
+                <div>
+                    <div class="tarot-card-reading-name">${card.name}</div>
+                    <div class="tarot-card-reading-position">${config.labels[i]}</div>
+                </div>
+            </div>
+            <div class="tarot-card-reading-text">${card.meaning}</div>
+        `;
+                grid.appendChild(item);
+            });
+
+            readingEl.innerHTML = '';
+            const title = document.createElement('div');
+            title.className = 'divider';
+            title.innerHTML = '✦ Interpretación de las Cartas ✦';
+            readingEl.appendChild(title);
+            readingEl.appendChild(grid);
+        }
+
+        // ============================================================
+        // INIT - Reveal palm lines on load
+        // ============================================================
+        window.addEventListener('load', () => {
+            // Animate palm lines in after a delay
+            setTimeout(() => {
+                document.querySelectorAll('.palm-line').forEach((line, i) => {
+                    setTimeout(() => line.classList.add('revealed'), i * 300);
+                });
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>
